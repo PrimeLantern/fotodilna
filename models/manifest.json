@@ -1,0 +1,64 @@
+{
+ "rychly": {
+  "kind": "upscale",
+  "label": "Rychlá",
+  "input": 256,
+  "scale": 4,
+  "phoneDefault": false,
+  "hint": "Nejrychlejší, s jemnějším detailem. Hodí se na velké sady.",
+  "size": 956203,
+  "buffer": 50331648,
+  "parts": [
+   "rychly.0.bin"
+  ],
+  "version": "55dfc1305b"
+ },
+ "kvalitni": {
+  "kind": "upscale",
+  "label": "Vysoká",
+  "input": 192,
+  "scale": 4,
+  "pcDefault": true,
+  "phoneDefault": true,
+  "hint": "Přirozený detail v obličejích, vlasech i textuře.",
+  "size": 15899761,
+  "buffer": 113246208,
+  "parts": [
+   "kvalitni.0.bin"
+  ],
+  "version": "ad3bc2aa43"
+ },
+ "barvy-male": {
+  "kind": "color",
+  "label": "Úsporné",
+  "input": 512,
+  "scale": 1,
+  "phoneDefault": true,
+  "size": 113193341,
+  "buffer": 269485056,
+  "parts": [
+   "barvy-male.0.bin",
+   "barvy-male.1.bin",
+   "barvy-male.2.bin"
+  ],
+  "version": "80378f53af"
+ },
+ "barvy-velke": {
+  "kind": "color",
+  "label": "Věrnější",
+  "input": 512,
+  "scale": 1,
+  "pcDefault": true,
+  "size": 232755794,
+  "buffer": 269485056,
+  "parts": [
+   "barvy-velke.0.bin",
+   "barvy-velke.1.bin",
+   "barvy-velke.2.bin",
+   "barvy-velke.3.bin",
+   "barvy-velke.4.bin",
+   "barvy-velke.5.bin"
+  ],
+  "version": "18bd16f836"
+ }
+}

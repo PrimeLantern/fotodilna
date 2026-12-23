@@ -1,0 +1,5 @@
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+ONNX Runtime Web, https://github.com/microsoft/onnxruntime/blob/main/LICENSE
