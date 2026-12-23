@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotodílna</title>
+<meta name="description" content="Zvětšování a kolorování fotografií přímo ve vašem zařízení.">
+<meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Fotodílna</h1>
+  <p id="device">Zjišťuji, co zařízení umí…</p>
+</header>
+
+<main>
+  <section id="settings" aria-label="Nastavení">
+    <fieldset>
+      <legend>Zvětšení</legend>
+      <div class="seg" id="scale">
+        <label><input type="radio" name="scale" value="1"><span>Žádné</span></label>
+        <label><input type="radio" name="scale" value="2" checked><span>2×</span></label>
+        <label><input type="radio" name="scale" value="3"><span>3×</span></label>
+        <label><input type="radio" name="scale" value="4"><span>4×</span></label>
+      </div>
+    </fieldset>
+    <fieldset id="model-box">
+      <legend>Kvalita</legend>
+      <div class="seg" id="model"></div>
+      <p class="hint" id="model-hint"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Kolorovat</legend>
+      <div class="seg">
+        <label><input type="radio" name="color" value="none" checked><span>Ne</span></label>
+        <label><input type="radio" name="color" value="mono"><span>Jen černobílé</span></label>
+        <label><input type="radio" name="color" value="all"><span>Všechny</span></label>
+      </div>
+      <div id="color-more" hidden>
+        <div class="seg" id="color-model"></div>
+        <label class="range">Sytost barev <output id="sat-out">100 %</output>
+          <input type="range" id="saturation" min="40" max="160" step="10" value="100"></label>
+        <p class="hint">Barvy jsou odhad modelu, ne skutečnost. Kresba fotky zůstává původní.</p>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Uložit jako</legend>
+      <div class="seg">
+        <label><input type="radio" name="format" value="jpeg" checked><span>JPG</span></label>
+        <label><input type="radio" name="format" value="png"><span>PNG</span></label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section id="work" aria-label="Fotografie">
+    <label id="drop">
+      <input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/avif,image/bmp" multiple>
+      <strong>Vybrat fotky</strong>
+      <span>Jednu nebo celou sadu. Na počítači je sem můžete i přetáhnout.</span>
+    </label>
+    <div id="bar" hidden>
+      <button id="start" class="primary">Spustit</button>
+      <button id="save-all" hidden>Uložit vše</button>
+      <button id="clear">Vyprázdnit</button>
+      <p id="summary" role="status"></p>
+    </div>
+    <ul id="list"></ul>
+  </section>
+</main>
+
+<dialog id="viewer" aria-label="Porovnání před a po">
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+      <img id="after" alt="Po úpravě">
+      <img id="before" alt="Původní">
+      <div id="split" aria-hidden="true"></div>
+    </div>
+  </div>
+  <footer>
+    <label class="range">Původní / po úpravě <input type="range" id="wipe" min="0" max="100" value="50"></label>
+    <button id="zoom">Detail 1:1</button>
+    <button id="close" class="primary">Zavřít</button>
+  </footer>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
